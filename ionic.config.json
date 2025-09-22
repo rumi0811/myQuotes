@@ -1,0 +1,7 @@
+{
+  "name": "myQuotes",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
