@@ -1,17 +1,61 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<!-- src/app/tab1/tab1.page.html -->
+<ion-content class="home-content">
+  <div class="container">
+    <!-- Welcome Message (show only initially) -->
+    <div *ngIf="showWelcomeMessage" class="welcome-section">
+      <h1 class="welcome-text">Butuh mood hari ini?</h1>
+      <ion-button class="main-button" (click)="getRandomQuote()" expand="block">
+        Pencet Aku
+      </ion-button>
+    </div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <!-- Quotes Section -->
+    <!-- src/app/tab1/tab1.page.html - Update quotes section only -->
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+    <!-- Quotes Section -->
+    <div *ngIf="!showWelcomeMessage" class="quotes-section">
+      <h1 class="welcome-text">Butuh mood hari ini?</h1>
+
+      <div class="button-row">
+        <ion-button
+          class="main-button"
+          (click)="getRandomQuote()"
+          expand="block"
+        >
+          Pencet Aku
+        </ion-button>
+
+        <ion-button
+          class="refresh-button"
+          fill="outline"
+          (click)="refreshQuotes()"
+        >
+          <ion-icon name="refresh-outline"></ion-icon>
+        </ion-button>
+      </div>
+
+      <!-- Quote Cards -->
+      <div class="quotes-container">
+        <div
+          *ngFor="let quote of currentQuotes; let i = index"
+          class="quote-card"
+        >
+          <p class="quote-text">{{ quote.content }}</p>
+          
+
+          <ion-button
+            fill="clear"
+            class="heart-button"
+            (click)="toggleFavorite(quote)"
+          >
+            <ion-icon
+              [name]="quote.isFavorite ? 'heart' : 'heart-outline'"
+              [class.favorited]="quote.isFavorite"
+            >
+            </ion-icon>
+          </ion-button>
+        </div>
+      </div>
+    </div>
+  </div>
 </ion-content>

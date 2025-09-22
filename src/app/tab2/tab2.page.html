@@ -1,17 +1,34 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<!-- src/app/tab2/tab2.page.html -->
+<ion-content class="favorites-content">
+  <div class="container">
+    
+    <h1 class="page-title">Mood favorite kamu</h1>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <!-- Empty State -->
+    <div *ngIf="favoriteQuotes.length === 0" class="empty-state">
+      <p class="empty-text">Belum ada quotes favorit</p>
+      <p class="empty-subtitle">Mulai simpan quotes yang kamu suka!</p>
+    </div>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+    <!-- Favorite Quotes List -->
+    <div *ngIf="favoriteQuotes.length > 0" class="favorites-container">
+      <div 
+        *ngFor="let quote of favoriteQuotes; let i = index" 
+        class="quote-card favorited-card">
+        <p class="quote-text">{{ quote.content }}</p>
+        <p class="quote-author">- {{ quote.author }}</p>
+        
+        <ion-button 
+          fill="clear" 
+          class="heart-button"
+          (click)="removeFavorite(quote)">
+          <ion-icon 
+            name="heart"
+            class="favorited">
+          </ion-icon>
+        </ion-button>
+      </div>
+    </div>
+
+  </div>
 </ion-content>

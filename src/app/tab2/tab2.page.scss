@@ -1,0 +1,140 @@
+/* src/app/tab2/tab2.page.scss */
+
+// Import JetBrains Mono font
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+
+.favorites-content {
+  --background: #B497BD;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.container {
+  height: 100vh;
+  padding: 40px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.page-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  font-weight: 400;
+  color: #333;
+  margin-bottom: 30px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 50vh;
+  text-align: center;
+}
+
+.empty-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.empty-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+.favorites-container {
+  width: 100%;
+  max-width: 350px;
+  overflow-y: auto;
+  flex: 1;
+  padding-bottom: 20px;
+}
+
+.quote-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 15px;
+  position: relative;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  animation: slideIn 0.3s ease-out;
+}
+
+.favorited-card {
+  border-left: 4px solid #e74c3c;
+}
+
+.quote-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  margin: 0 0 10px 0;
+  text-align: center;
+  padding-right: 30px; // Space for heart button
+}
+
+.quote-author {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+  text-align: center;
+  font-style: italic;
+}
+
+.heart-button {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  --color: #999;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  
+  ion-icon {
+    font-size: 20px;
+    transition: all 0.2s ease;
+    
+    &.favorited {
+      color: #e74c3c;
+      transform: scale(1.1);
+    }
+  }
+}
+
+// Animation
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 480px) {
+  .container {
+    padding: 30px 15px 15px;
+  }
+  
+  .page-title {
+    font-size: 16px;
+  }
+  
+  .quote-text {
+    font-size: 13px;
+  }
+}
